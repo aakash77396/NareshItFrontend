@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .container{
+            width: 350px;
+            margin: 10rem auto;
+            border: 1px solid black;
+            padding: 2rem;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.051);
+        }
+        .container label{
+            font-size: 15px;
+        }
+        .container input,
+        .container select{
+            padding: 10px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.369);
+            margin-top: 5px;
+        }
+        .input-box{
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        #form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container button[type="submit"]{
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background-color: #c9db63;
+            color: red;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form action="" method="get" id="form">
+            <h1 style="text-align: center; margin-bottom: 15px; color: blueviolet;">Student Form</h1>
+            <div class="input-box">
+                <label for="name"><strong>Name</strong></label><br>
+                <input type="text" pattern="^[a-zA-Z ]+$" required title="Please enter only alphabets" name="name" id="name" placeholder="Enter Your Name">
+                
+            </div>
+            <div class="input-box">
+                <label for="email"><strong>Email</strong></label><br>
+                <input type="email" pattern="^[a-zA-Z0-9.]+@[gG][mM][aA][iI][lL]\.[cC][oO][mM]$" title="Please enter a valid Gmail address, e.g. Abc123@gmail.com" required name="email" id="email" placeholder="Enter Email">
+            </div>
+            <div class="input-box">
+                <label for="password"><strong>Password</strong></label><br>
+                <input type="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@#$%^&*!]).{8,}" title="Password must contain at least one lowercase, uppercase, number, special character, and 8 characters." required name="password" id="password" placeholder="Password">
+            </div>
+            <div class="input-box">
+                <label><strong>Gender</strong></label><br>
+                <input type="radio" name="gender" value="Male" id="male"> <label for="male">Male</label>
+                <input type="radio"  name="gender" value="Female" id="female"><label for="female">Female</label>
+            </div>
+            <div class="input-box">
+                <label for="department"><strong>Department</strong></label><br>
+                <select name="depaertment" id="department">
+                    <option disabled selected >Select Department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="CSE">Mechanical</option>
+                    <option value="CSE">EEE</option>
+                    <option value="CSE">Chemical</option>
+                </select>
+            </div>
+            <div class="input-box">
+                <button type="submit">Submit Now</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

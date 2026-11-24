@@ -5,9 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediCare</title>
-    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
-    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css"> -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css"> -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script> -->
     <style>
         * {
             padding: 0px;
@@ -17,6 +21,7 @@
 
         body {
             background-color: #F4F7FC;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         .nav-link {
@@ -27,87 +32,670 @@
             color: white;
         }
 
-        .img-box {
-            width: 100%;
-            padding: 10px;
+        .hero {
+            display: grid;
+            grid-template-columns: 6fr 6fr;
+            margin-top: 5rem;
+            flex-wrap: wrap;
         }
 
-        .img-box img {
-            width: 100%;
-            height: clamp(35vh, 2vh 100vh);
-            object-fit: cover;
-            border-radius: 10px;
+        .hero-content {
+            padding-left: 10px;
+            padding-right: 70px;
         }
 
-        h1 {
-            font-size: clamp(1.5rem, 5vw, 4rem);
+        .hero-title {
+            font-size: 4rem;
             font-weight: bold;
-            
+            color: #0A6FFD;
+            margin-top: clamp(-3rem, 5vw, 3rem);
+            line-height: 5rem;
         }
 
-        p {
-            font-size: clamp(7px, 2vw, 15px);
-            color: rgba(0, 0, 0, 0.812);
-            
+        .hero-discription {
+            padding: 15px 0px;
+            color: rgba(0, 0, 0, 0.505);
         }
-        .hero-container{
-            margin-top: 4rem;
+
+        .hero-btn {
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: white;
+            background-color: #0A6FFD;
+            border: none;
+            margin-right: 10px;
+            transition: all 4s;
         }
-        .hero-container-text{
-            padding-top: clamp(3rem,5vw,5rem);
+
+        .explore-services {
+            background-color: #fff;
+            color: #0A6FFD;
+            border: 1px solid #0A6FFD;
+            transition: all 0.4s;
         }
-       
-        @media screen and (max-width:700px){
-            .hero-container-text{
-                padding-top: clamp(1rem,5vw,2rem);
+
+        .explore-services:hover {
+            color: white;
+            background-color: #0A6FFD;
+        }
+
+        .hero-img {
+            /* padding: 15px 0px; */
+        }
+
+        .hero-img img {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .ourServices-container {
+            margin-top: 9rem;
+            margin-bottom: 5rem;
+            text-align: center;
+            /* font-weight: bolder; */
+        }
+
+        #ourServices-container-title {
+            font-weight: bold;
+            color: #0A6FFD;
+        }
+
+        .ourServices-cards {
+            display: grid;
+            grid-template-columns: 4fr 4fr 4fr;
+            margin-top: 40px;
+        }
+
+        .ourServices-card {
+            background-color: #fff;
+            margin: 0px 20px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ourServices-card:hover {
+            transform: translateY(-20px);
+            transition: all 1s;
+        }
+
+        #emergency,
+        #pharmacy,
+        #ambulance {
+            display: inline-block;
+            padding-top: 30px;
+            font-size: 3.5rem;
+        }
+
+        #emergency {
+            color: rgb(207, 5, 5);
+        }
+
+        .ourServices-card-title {
+            font-weight: bold;
+            font-size: 25px;
+            padding: 10px 0px;
+        }
+
+        .ourServices-card p {
+            padding: 2px 15px;
+            font-size: 15px;
+        }
+
+        .ourServices-btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            color: white;
+            transition: all 1s;
+            margin-bottom: 25px;
+        }
+
+
+        #eme-more {
+            background-color: rgb(207, 5, 5);
+        }
+
+        #eme-more:hover {
+            background-color: rgb(172, 3, 3);
+        }
+
+        #pharmacy {
+            color: rgba(0, 128, 0, 0.81);
+        }
+
+        #pha-more {
+            background-color: rgba(0, 128, 0, 0.81);
+        }
+
+        #pha-more:hover {
+            background-color: rgba(0, 128, 0, 0.984);
+        }
+
+        #ambulance {
+            color: rgb(0, 85, 255);
+        }
+
+        #amb-more {
+            background-color: rgb(0, 85, 255);
+        }
+
+        #amb-more:hover {
+            background-color: rgb(3, 67, 195);
+        }
+
+        .doctar-container {
+            margin-top: 9rem;
+            margin-bottom: 3rem;
+        }
+
+        .doctar-container-title {
+            text-align: center;
+            font-weight: bold;
+            color: #0A6FFD;
+        }
+
+        .doctar-container .cards {
+            display: grid;
+            grid-template-columns: 4fr 4fr 4fr;
+            margin-top: 2rem;
+        }
+
+        .doctar-container .cards .card {
+            /* border: 1px solid black; */
+            background-color: #fff;
+            margin: 15px;
+            margin-right: 35px;
+            border-radius: 15px;
+
+        }
+
+        .doctar-container .cards .card:hover {
+            transform: translateY(-15px);
+            transition: all 0.6s;
+        }
+
+        .doctar-container .cards .card img {
+            width: 100%;
+            object-fit: fill;
+            height: 300px;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .doctar-container .cards .card h2 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 0px 15px;
+            padding-top: 25px;
+        }
+
+        .doctar-container .cards .card p {
+            text-align: center;
+        }
+
+        .doctar-container .cards .card button {
+            padding: 15px 0px;
+            text-align: center;
+            width: 150px;
+            margin: 0px auto;
+            margin-bottom: 30px;
+            font-size: 15px;
+            border-radius: 30px;
+            border: none;
+            background-color: #0A6FFD;
+            color: white;
+        }
+
+        .doctar-container .cards .card button:hover {
+            background-color: #055eda;
+            transition: all 1s;
+        }
+
+        #cardiologist {
+            background-color: #198755;
+            color: white;
+            padding: 3px 5px;
+            border-radius: 5px;
+        }
+
+        #dentist {
+            background-color: #FFC106;
+            color: white;
+            padding: 3px 5px;
+            border-radius: 5px;
+        }
+
+        #neurologist {
+            background-color: #DC3444;
+            color: white;
+            padding: 3px 5px;
+            border-radius: 5px;
+        }
+
+        .emergency-hotline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .emergency-hotline-btn {
+            padding: 12px 18px;
+            color: white;
+            background-color: #DC3444;
+            border-radius: 30px;
+            border: none;
+        }
+
+        @media screen and (max-width:800px) {
+            .hero {
+                grid-template-columns: 12fr;
             }
-            .hero-container{
-                margin-top: 1.5rem;
+
+            .hero-title {
+                margin-top: -3rem;
+                font-size: 2.5rem;
+                line-height: 3.2rem;
             }
+
+            .explore-services {
+                margin-top: 10px;
+            }
+
+            .hero-img {
+                margin-top: 15px;
+            }
+
+            .ourServices-cards {
+                grid-template-columns: 12fr;
+            }
+
+            .ourServices-card {
+                margin-bottom: 35px;
+                margin-right: 0px !important;
+            }
+
+            .ourServices-container {
+                margin-top: 5rem;
+            }
+
+            .doctar-container {
+                margin-top: 0rem;
+            }
+
+            .doctar-container .cards {
+                grid-template-columns: 12fr;
+            }
+
+            .doctar-container .cards .card {
+                display: flex;
+                flex-direction: column;
+                flex-wrap: wrap;
+                margin-right: 0px !important;
+            }
+
+            .doctar-container .cards .card img {
+                height: 200px;
+            }
+
+            #cardiologist {
+                display: block;
+                line-height: 25px;
+                width: 70%;
+                margin: 0px auto;
+                margin-top: 10px;
+            }
+
+            .emergency-hotline {
+                flex-direction: column;
+            }
+
+            #statistics-cards {
+                display: grid;
+                grid-template-columns: 12fr;
+            }
+
+            .statis-card {
+                margin-bottom: 2rem;
+                margin-right: 0px !important;
+            }
+
+            .footer-menu {
+                grid-template-columns: 12fr !important;
+            }
+
+        }
+
+        .emergency-hotline {
+            background-color: #F8D7DB;
+            padding: 10px 15px;
+            margin: 0px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 0, 0, 0.647);
+            margin-bottom: 3rem;
+            padding-bottom: 5px;
+        }
+
+        .emergency-hotline h4 {
+            padding: 5px 0px;
+        }
+
+        .static-title {
+            color: #055eda;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .statistics-cards {
+            display: grid;
+            grid-template-columns: 3fr 3fr 3fr 3fr;
+            margin: 3rem 2rem;
+
+        }
+
+        .statis-card {
+            text-align: center;
+            padding: 2rem 2.8rem;
+            /* border: 1px solid black; */
+            border-radius: 10px;
+            margin-right: 2.5rem;
+        }
+
+        .statis-card:hover {
+            transform: translateY(-15px);
+            transition: all 0.8s;
+        }
+
+        #book-appoinment {
+            margin-bottom: 3rem;
+        }
+
+        .book-appoinment-form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin: 0px auto;
+            padding: 35px;
+            background-color: #fff;
+            border-radius: 15px;
+            width: 70%;
+        }
+
+        .book-appoinment-form input,
+        .book-appoinment-form select {
+            padding: 7px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(128, 128, 128, 0.342);
+            color: gray;
+        }
+
+        .form-container:hover {
+            transform: translateY(-20px);
+            transition: all 0.8s;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #0A6AF4, #07439A);
+            padding-top: 30px;
+        }
+
+        .footer-menu {
+            display: grid;
+            grid-template-columns: 4fr 4fr 4fr;
+
+        }
+
+        .footer-box {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+        }
+
+        .footer-box ul {
+            list-style-type: none;
+        }
+
+        .footer-box ul li {
+            padding-bottom: 10px;
+        }
+
+        .footer-box ul li a {
+            color: rgba(255, 255, 255, 0.852);
+            text-decoration: none;
+        }
+
+        #footer-menu-items li:hover {
+
+            transform: translateX(20px);
+            transition: transform 0.8s;
+        }
+
+        #footer-menu-items li a:hover {
+            color: rgb(227, 227, 5);
+        }
+
+        #footer-address li a:hover {
+            color: rgb(227, 227, 5);
+            transition: all 0.4s;
+        }
+
+        .copyright {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 15px 20px;
+            color: white;
+            border-top: 1px solid rgba(255, 255, 255, 0.181);
         }
     </style>
 </head>
 
 <body class="container-fluid">
-    <nav class="navbar navbar-expand-lg w-100" style="background-color: #0A6FFD;">
-        <div class="container-fluid ">
-            <span class="navbar-brand" style="color: white; font-weight: bold; font-size: 1rem;"><span
-                    class="bi bi-hospital"
-                    style="font-size: 1rem; margin-right: 5px; color: white;"></span>MediCare</span>
+    <div class="position-relative" >
+        <nav class="navbar navbar-expand-lg w-100 position-sticky top-0 z-3" style="background-color: #0A6FFD;" id="home">
+            <div class="container-fluid ">
+                <span class="navbar-brand" style="color: white; font-weight: bold; font-size: 1.8rem;"><span
+                        class="bi bi-hospital" style=" margin-right: 5px; color: white;"></span>MediCare</span>
 
-            <button data-bs-target="#menu" data-bs-toggle="collapse" class="navbar-toggler">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                <button data-bs-target="#menu" data-bs-toggle="collapse" class="navbar-toggler">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
 
-            <div class="navbar-collapse collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="" target="view">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="" target="view">Doctors</a></li>
-                    <li class="nav-item"><a class="nav-link" href="" target="view">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="" target="view">Contact</a></li>
-                </ul>
+                <div class="navbar-collapse collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home" target="view">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#doctor" target="view">Doctors</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#ourServices-container-title" target="view">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact" target="view">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-content">
+                <p class="hero-title">24/7 Healthcare Services</p>
+                <p class="hero-discription">Providing quality treatment with experienced doctors and advanced medical
+                    facilities. Your health is our priority.</p>
+                <div>
+                    <button class="hero-btn book-appoinment">Book Appoinment</button>
+                    <button class="hero-btn explore-services">Explore Services</button>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img class="shadow" src="./public/imgs/image.png" alt="">
             </div>
         </div>
-    </nav>
 
-    <div class="d-flex pt-lg-5  hero-container">
-        <div class="hero-container-text d-flex flex-column flex-wrap">
-            <h1 class="pt-2 text-primary">24/7 Healthcare <br> Services</h1>
-            <p>Providing quality treatment with experienced doctors and advanced medical <br> facilities. Your health is our priority.</p>
-            <div class="">
-                <button style="font-size: clamp(0.5rem,5vw, 1.2rem);" class="btn btn-primary btn-sm  rounded rounded-5">Book
-                    Apoinment</button>
-                <button style="font-size: clamp(0.5rem,5vw, 1.2rem);" class="btn btn-sm btn-outline-primary rounded rounded-5">Explore
-                    Service</button>
+        <div class="ourServices-container" >
+            <h2 id="ourServices-container-title">Our Services</h2>
+            <div class="ourServices-cards">
+                <div class="ourServices-card shadow">
+                    <span id="emergency" class="bi bi-heart-pulse-fill"></span>
+                    <h3 class="ourServices-card-title">Emergency</h3>
+                    <p>24 Hours Emergency Care Available</p>
+                    <button class="ourServices-btn" id="eme-more">View More</button>
+                </div>
+                <div class="ourServices-card shadow">
+                    <span id="pharmacy" class="bi bi-capsule"></span>
+                    <h3 class="ourServices-card-title">Pharmacy</h3>
+                    <p>Medicines Available All Time</p>
+                    <button class="ourServices-btn" id="pha-more">View More</button>
+                </div>
+                <div class="ourServices-card shadow">
+                    <span id="ambulance" class="bi bi-truck"></span>
+                    <h3 class="ourServices-card-title">Ambulance</h3>
+                    <p>Fast Ambulance Services</p>
+                    <button class="ourServices-btn" id="amb-more">View More</button>
+                </div>
             </div>
         </div>
-        <div style="width: 50%;" class="img-box">
-            <img  class="shadow" src="./public/imgs/image.png" alt="">
+
+        <div class="doctar-container" id="doctor">
+            <h2 class="doctar-container-title">Our Doctors</h2>
+            <div class="cards">
+                <div class="card shadow">
+                    <img src="./public/imgs/image copy 3.png" alt="">
+                    <h2>Dr. Akshaya <span id="cardiologist">10 Years Exp</span></h2>
+                    <p>Cardiologist</p>
+                    <button>Book Now</button>
+                </div>
+                <div class="card shadow">
+                    <img src="./public/imgs/image copy.png" alt="">
+                    <h2>Dr. Manoj <span id="dentist">8 Years Exp</span></h2>
+                    <p>Dentist</p>
+                    <button>Book Now</button>
+                </div>
+                <div class="card shadow">
+                    <img src="./public/imgs/image copy 2.png" alt="">
+                    <h2>Dr. Bharath <span id="neurologist">Senior</span></h2>
+                    <p>Neurologist</p>
+                    <button>Book Now</button>
+                </div>
+            </div>
         </div>
 
+        <div class="emergency-hotline">
+            <div>
+                <h4> <span class="bi bi-exclamation-triangle-fill"></span> Emergency Hotline</h4>
+                <p>Available 24×7 for critical care</p>
+            </div>
+            <div>
+                <button class="emergency-hotline-btn">Call Now</button>
+            </div>
+        </div>
+
+        <div class="hospital-statistics">
+            <h4 class="static-title">Hospital Statistics</h4>
+            <div class="statistics-cards" id="statistics-cards">
+                <div class="statis-card shadow">
+                    <p style="color: #055eda;font-size: 2rem;font-weight: bold;  ">120+</p>
+                    <h5>Doctors</h5>
+                </div>
+                <div class="statis-card shadow">
+                    <p style="color: #198755;font-size: 2rem;font-weight: bold;  ">5000+</p>
+                    <h5>Patients</h5>
+                </div>
+                <div class="statis-card shadow">
+                    <p style="color: #DC3444;font-size: 2rem;font-weight: bold;  ">50+</p>
+                    <h5>Departments</h5>
+                </div>
+                <div class="statis-card shadow">
+                    <p style="color: #FFC106;font-size: 2rem;font-weight: bold;  ">24×7</p>
+                    <h4>Emergency</h4>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="book-appoinment">
+            <div>
+                <h1 style="text-align: center; color: #055eda; font-weight: bold; margin-bottom: 3rem;">Book Appointment
+                </h1>
+            </div>
+            <div class="form-container">
+                <form class="book-appoinment-form shadow" action="">
+                    <input class="" type="text" name="name" id="name" placeholder="Patient Name">
+                    <input type="email" name="email" id="email" placeholder="Email Address">
+                    <select name="deprt" id="deprt">
+                        <option value="Select Department" disabled selected>Select Department</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Dental">Dental</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedic">Orthopedic</option>
+                    </select>
+                    <input type="date" name="date" id="date">
+                    <button class="btn btn-primary" style="border-radius: 30px; border: none;" type="submit">Book
+                        Appoinment</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-menu" id="contact">
+                <div class="footer-box">
+                    <div
+                        style="font-size: 1.8rem; font-weight: bold; color: white; padding:0px 20px; margin-bottom: 25px;">
+                        <span style="margin-right: 5px;" class="bi bi-hospital"></span><span>MediCare Hospital</span>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.785); padding:0px 20px ">Providing world-class healthcare
+                        services with experienced doctors and advanced facilities. Your health is our priority.</p>
+
+                </div>
+                <div class="footer-box">
+                    <div
+                        style="font-size: 1.8rem; font-weight: bold; color: white; padding:0px 20px; margin-bottom: 25px;">
+                        <span>Quick Links</span></div>
+                    <ul id="footer-menu-items">
+                        <li><a href="">Home</a></li>
+                        <li><a href="">Doctors</a></li>
+                        <li><a href="">Services</a></li>
+                        <li><a href="">Appointment</a></li>
+                        <li><a href="">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-box">
+                    <div
+                        style="font-size: 1.8rem; font-weight: bold; color: white; padding:0px 20px; margin-bottom: 25px;">
+                        <span>Contact Info</span></div>
+                    <ul id="footer-address">
+                        <li style=" margin-bottom: 15px !important;"><a href=""><span style="margin-right: 5px;"
+                                    class="bi bi-geo-alt-fill"></span>Hyderabad, Telangana</a></li>
+                        <li style=" margin-bottom: 15px !important;"><a href=""><span style="margin-right: 5px;"
+                                    class="bi bi-telephone-fill"></span>+91 9876543210</a></li>
+                        <li style=" margin-bottom: 15px !important;"><a href=""><span style="margin-right: 5px;"
+                                    class="bi bi-envelope-fill"></span>medicare@gmail.com</a></li>
+                        <li>
+                            <a style="margin-right: 15px; font-size: 25px;" href=""><span
+                                    class="bi bi-facebook"></span></a>
+                            <a style="margin-right: 15px; font-size: 25px;" href=""><span
+                                    class="bi bi-instagram"></span></a>
+                            <a style="margin-right: 15px; font-size: 25px;" href=""><span
+                                    class="bi bi-twitter-x"></span></a>
+                            <a style="margin-right: 15px; font-size: 25px;" href=""><span
+                                    class="bi bi-linkedin"></span></a>
+                            <a style="margin-right: 15px; font-size: 25px;" href=""><span
+                                    class="bi bi-youtube"></span></a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 MediCare Hospital | All Rights Reserved</p>
+            </div>
+        </footer>
     </div>
-
 </body>
 
 </html>
