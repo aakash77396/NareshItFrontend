@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+    <script>
+
+
+        function confirmMethods(){
+            let result = confirm("Are you agree to display details!");
+            if(result){
+
+                let name = document.getElementById("name").value;
+                let email = document.getElementById("email").value;
+
+                
+                document.write(`
+                    <div style="display: flex; border: 1px solid rgba(0, 0, 0, 0.19); flex-direction: column; justify-content: center; align-items: center; width: 60%; margin: 10rem auto; background-color: rgba(128, 128, 128, 0.323); padding: 10px; border-radius: 10px;" >
+                        <h2>Your name is : ${name} </h2>
+                        <h2>Your Email is : ${email} </h2>
+                        <p style="color: green;"> Certificate generate successfully!! </p>
+                        <button onclick="window.print()" class="btn btn-primary mt-3 w-100">Submit</button>
+                    </div>
+                `)
+            }else{
+                let name = document.getElementById("name").value;
+                let email = document.getElementById("email").value;
+
+                document.write(`
+                    <div style="display: flex; border: 1px solid rgba(0, 0, 0, 0.19); flex-direction: column; justify-content: center; align-items: center; width: 60%; margin: 10rem auto; background-color: rgba(128, 128, 128, 0.323); padding: 10px; border-radius: 10px;">
+                        <h2>Your name is : ${name} </h2>
+                        <h2>Your Email is : ${email} </h2>
+                        <p style="color: red;"> You Cancel to generate certificate!! </p>
+                    </div>
+                `)
+            }
+        }
+        
+    </script>
+</head>
+<body>
+    <div class="container">
+        <noscript>
+            <p>you are have not enable js</p>
+        </noscript>
+        <div class="form form-control" >
+            <h1   class="form-text text-center fw-bold fs-4">Reg Form</h1>
+            <label for="name" class="form-text fw-bold">Name</label>
+            <input type="text" class="form-control" name="name" id="name" placeholder="Enter your Name">
+            <label for="email" class="form-text fw-bold">Email</label>
+            <input type="email" class="form-control" name="email" id="email" placeholder="Enter your Email">
+            <button onclick="confirmMethods" class="btn btn-primary mt-3 w-100">Submit</button>
+        </div>
+
+
+
+        <div id="naveen">
+            
+        </div>
+    </div>
+
+
+
+</body>
+</html>
