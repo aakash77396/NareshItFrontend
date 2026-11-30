@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate | Certificate Generate</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F4F5FA;
+        }
+
+        nav {
+            background-color: #132744;
+            color: white;
+            padding: 1.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        nav h6 {
+            color: #C9A95E;
+            padding-top: 1rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        nav h2 {
+            padding: 1rem;
+            font-size: 2rem;
+        }
+
+        nav p {
+            padding-top: 1rem;
+            padding-bottom: 2rem;
+        }
+
+        .certificate-details {
+            width: 50%;
+            margin: 25px auto;
+            background: #FFFFFF;
+            color: #192D4A;
+            border: 1px solid #192d4a4a;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .certificate-details-discription {
+            padding: 10px 0px;
+            font-size: 12px;
+            color: #1327448e;
+        }
+
+        #form {
+            margin-top: 15px;
+        }
+
+        .form-input {
+            padding-bottom: 15px;
+        }
+
+        .form-input label {
+            font-weight: bold;
+            font-size: 12px;
+            display: block;
+            padding-bottom: 5px;
+        }
+
+        .form-input input {
+            padding: 15px;
+            border-radius: 10px;
+            outline: none;
+            border: 1px solid #192d4a4a;
+            font-size: 15px;
+            width: 100%;
+            background-color: #FBFCFF;
+        }
+
+        .form-input button {
+            background-color: #C19A43;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            border: none;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .form-input button:hover {
+            background-color: #caaf76;
+            transition: all 0.3s;
+        }
+
+        .enter-all-details {
+            padding: 20px 0px;
+            font-size: 12px;
+            color: #192d4aac;
+        }
+
+        .certificate-preview {
+            padding: 20px;
+            width: 85%;
+            margin: 15px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            border: 1px solid #192d4a4a;
+            box-shadow: 0px 0px 10px gray;
+
+        }
+
+        .your-priview {
+            color: #e4c785;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+            padding: 10px 0px;
+        }
+
+        .certificate-priview-livedesign {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .certificate-priview-livedesign h3 {
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .certificate-priview-livedesign p {
+            background-color: #F8F0DC;
+            color: #85631E;
+            padding: 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .certificate-outer-box {
+            margin-top: 20px;
+            border: 2px solid #C5A454;
+            padding: 10px;
+            background-color: #FAF5E9;
+        }
+
+        .certificate-inner-box {
+            background-color: #FAF5E9;
+            box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.554);
+            padding: 25px 15px;
+            border: 1.2px solid #C5A454;
+        }
+
+        #star-fill {
+            padding: 10px;
+            border-radius: 100%;
+            color: #A57B24;
+            border: 2px solid #A57B24;
+        }
+
+        .certificate-main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .certificate-title-part1 {
+            letter-spacing: 3px;
+            color: #193152;
+            padding-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .certificate-title-part2 {
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #193152;
+            padding-bottom: 15px;
+        }
+
+        #horizintol-line {
+            display: block;
+            width: 100px;
+            height: 2px;
+            background-color: #A57B24;
+            margin-bottom: 10px;
+        }
+
+        .certificate-presented {
+            font-size: 13px;
+            color: #1327448c;
+            padding: 15px;
+        }
+
+        .your-name {
+            color: #132744;
+            letter-spacing: 2px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .your-course-name {
+            color: #A27C2D;
+        }
+
+        .institute-name {
+            color: #13274490;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .certificate-footer .complete-date {
+            padding: 10px 0px;
+            color: #A27C2D;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .authorized-sign {
+            width: 200px;
+            height: 1.5px;
+            margin-bottom: 10px;
+            background-color: rgba(128, 128, 128, 0.512);
+        }
+
+        .certificate-pre-bottom {
+            background-color: #F6F7FB;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .certificate-pre-bottom p {
+            font-size: 12px;
+            color: #132744d0;
+            padding-bottom: 5px;
+        }
+
+        .pratice-project-disc {
+            font-size: 13px;
+            color: #132744bb;
+            padding: 10px 0px;
+        }
+
+        footer {
+            font-size: 12px;
+            color: #132744b9;
+            padding: 3rem 0px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <h6>CERTICRAFT STUDIO</h6>
+            <h2>Make your achievement official.</h2>
+            <p>Create a personalized course completion certificate.</p>
+        </nav>
+
+        <section class="certificate-details">
+            <h2 class="certificate-details-title">Certificate Details</h2>
+            <p class="certificate-details-discription">Enter the details below, then generate your certificate.</p>
+
+            <form id="form" onsubmit="generateCertificate(event)">
+                <div class="form-input">
+                    <label for="student-name">Student Name</label>
+                    <input type="text" name="student-name" id="student-name" placeholder="e.g. Aakash Kumar">
+                </div>
+                <div class="form-input">
+                    <label for="course-name">Course name</label>
+                    <input type="text" name="course-name" id="course-name" placeholder="e.g. Full stack Java">
+                </div>
+                <div class="form-input">
+                    <label for="insti-name">Institute name</label>
+                    <input type="text" name="insti-name" id="insti-name" placeholder="Naresh IT Technologies">
+                </div>
+                <div class="form-input">
+                    <label for="date">Completion date</label>
+                    <input type="date" name="date" id="date">
+                </div>
+                <div class="form-input">
+                    <button type="submit">Generate Certificate</button>
+                </div>
+
+                <div style="display: flex; flex-direction: column; align-items: start; justify-content: center;">
+                    <p id="success-generate-msg"></p>
+                    <p class="enter-all-details">Tip: Enter all details to create your certificate preview.</p>
+                </div>
+
+
+            </form>
+        </section>
+
+        <section class="certificate-preview">
+            <h4 class="your-priview">YOUR PREVIEW</h4>
+            <div class="certificate-priview-livedesign">
+                <h3>Certificate Preview</h3>
+                <p>LIVE DESIGN</p>
+            </div>
+            <div class="certificate-outer-box">
+                <div class="certificate-inner-box">
+                    <div class="certificate-main">
+                        <span id="star-fill" class="bi bi-star-fill"></span>
+                        <h1 class="certificate-title-part1">CERTIFICATE</h1>
+                        <h2 class="certificate-title-part2">OF COMPLETION</h2>
+                        <span id="horizintol-line"></span>
+                        <p class="certificate-presented">This certificate is proudly presented to</p>
+                        <h1 class="your-name">YOUR NAME</h1>
+                        <p class="certificate-presented">for successfully completing the course</p>
+                        <h2 class="your-course-name">Your Course Name</h2>
+                        <p class="institute-name">Your Institute Name</p>
+                    </div>
+                    <div class="certificate-footer">
+                        <div>
+                            <p class="complete-date">COMPLETION DATE</p>
+                            <p id="completion-date-in-certificate">To be announced</p>
+                        </div>
+                        <div>
+                            <p class="authorized-sign"></p>
+                            <p>Authorized Signature</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-pre-bottom">
+                <p>Student name characters: <span id="name-char-count">0</span></p>
+                <p>Uppercase preview: <span id="cap-name">YOUR NAME</span></p>
+            </div>
+            <p class="pratice-project-disc">This is a practice project. It does not verify course completion or issue an
+                official credential.</p>
+        </section>
+
+        <footer>
+            <p>CertiCraft Studio · Celebrate every step forward.</p>
+        </footer>
+    </div>
+
+
+    <script>
+        function generateCertificate(e) {
+            e.preventDefault();
+            var studentName = document.getElementById("student-name").value;
+            var courseName = document.getElementById("course-name").value;
+            var instiName = document.getElementById("insti-name").value;
+            var date = document.getElementById("date").value;
+
+            if (studentName.trim() == "" || courseName.trim() == "" || instiName.trim() == "" || date == "") {
+                document.getElementById("success-generate-msg").innerHTML = "<p style='color: red; font-weight: bold; font-size: 13px; padding:0px; margin:0px;' > Please fill in all fields before generating. <p/>";
+                return;
+            }else{
+                document.getElementById("success-generate-msg").innerHTML = "<p style='color: green; font-weight: bold; font-size: 13px; padding:0px; margin:0px;' > Your certificate preview is ready! <p/>";
+                document.querySelector(".your-name").textContent =studentName;
+                document.querySelector(".your-course-name").textContent =courseName;
+                document.querySelector(".institute-name").textContent =instiName;
+                document.querySelector("#completion-date-in-certificate").textContent =date;
+                document.querySelector("#cap-name").textContent =studentName.toUpperCase();
+                document.querySelector("#name-char-count").textContent =studentName.trim().length;
+            }
+        }
+    </script>
+</body>
+
+</html>
