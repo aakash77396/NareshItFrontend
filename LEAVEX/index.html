@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F1F5F9;
+        }
+
+        nav {
+            background-color: #172554;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 15px 10px;
+        }
+
+        nav h1 {
+            padding: 5px;
+        }
+
+        nav h3 {
+            padding: 5px;
+        }
+
+        .main {
+            color: #172554;
+            text-align: center;
+        }
+
+        .main h1 {
+            padding: 15px;
+        }
+
+        .main h2 {
+            padding-bottom: 15px;
+        }
+
+        .main p {
+            color: black;
+            padding-bottom: 15px;
+        }
+
+        .main button {
+            padding: 10px 15px;
+            background-color: #2663EB;
+            color: white;
+            font-size: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .main button:hover {
+            background-color: #18439f;
+            transition: all 1s;
+        }
+
+        .leave-request-status {
+            width: 50%;
+            background-color: #fff;
+            border: 2px solid #172554;
+            border-radius: 10px;
+            padding: 20px 10px;
+            margin: 25px auto;
+        }
+
+        .leave-request-status h4 {
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .leave-request-status p {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <h1> <span class="bi bi-calendar2-check"></span> LEAVEX</h1>
+            <h3>Employee Leave Management System</h3>
+        </nav>
+
+        <section class="main">
+            <h1>Welcome to LEAVEX!</h1>
+            <h2>Employee Leave Portal</h2>
+            <p>Submit your leave request and get approval.</p>
+            <button onclick="applyLeave()">Apply for Leave</button>
+        </section>
+
+        <section class="leave-request-status" id="leave-status">
+            <h4>Leave Request Status</h4>
+            <p>Your leave details will appear here.</p>
+        </section>
+    </div>
+
+
+
+    <script>
+        function applyLeave() {
+            var name = prompt("Enter Employee Name:");
+            var empID;
+            var depart;
+            var leaveType;
+            var day;
+            var leaveSection = document.querySelector("#leave-status");
+            if (name) {
+                empID = prompt("Enter Employee ID:");
+                if (empID) {
+                    depart = prompt("Enter Department:");
+                    if (depart) {
+                        leaveType = parseInt(prompt(`
+                        Select Leave Type:
+                        1. Casual Leave
+                        2. Sick Leave
+                        3. Personal Leave
+                        `));
+
+                        switch (leaveType) {
+                            case 1:
+                                {
+                                    leaveType = "Casual Leave";
+                                    break;
+                                }
+                            case 2:
+                                {
+                                    leaveType = "Sick Leave";
+                                    break;
+                                }
+                            case 3:
+                                {
+                                    leaveType = "Personal Leave";
+                                    break;
+                                }
+                            default: {
+                                alert("Invalid leave type!");
+                                return;
+                            }
+                        }
+
+                        day = parseInt(prompt("Enter Number of Leave Days:"));
+                        if (day) {
+                            alert(`
+                                Employee Name: ${name}
+                                Employeee ID: ${empID}
+                                Department: ${depart}
+                                Leave Type: ${leaveType}
+                                Leave Days: ${day}
+                                `);
+                            var confirmation = confirm("Do you want to submit your leave request?");
+                            if (confirmation) {
+                                var managerConfirm = confirm("Manager: Do you want to approve this leave?");
+                                if (managerConfirm) {
+                                    alert("Leave Approved Successfully!");
+                                    leaveSection.innerHTML(`
+                                        <h3> Leave Request Details </h3>
+                                        <p>  Employee Name: ${name} </p>
+                                        <p>  Employeee ID: ${empID} </p>
+                                        <p>  Department: ${depart} </p>
+                                        <p>  Leave Type: ${leaveType} </p>
+                                        <p>  Leave Days: ${day} </p>
+                                        <h3> Leave Approved Successfully! </h3>
+                                    `);
+                                } else {
+                                    alert("Leave Request Rejected!");
+                                    leaveSection.innerHTML(`
+                                        <p> Leave Request Rejected!</p>
+                                        `);
+                                }
+                            } else {
+                                alert("Leave Request Cancelled!");
+                            }
+                        } else {
+                            alert("Leave day required!");
+                        }
+                    } else {
+                        alert("Department is required!");
+                    }
+                } else {
+                    alert("Employee ID is required!");
+                }
+            } else {
+                alert("Employee name is required!");
+            }
+        }
+    </script>
+</body>
+
+</html>
