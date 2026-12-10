@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .playlist-card {
+            background-color: #191E28;
+            width: 210px;
+            border-radius: 15px;
+        }
+
+        .playlist-card:hover {
+            border: 2px solid #7950db;
+        }
+
+        .addPlaylist {
+            background-color: #8B5CF7;
+        }
+
+        .addPlaylist:hover {
+            background-color: #7950db;
+            transition: all 0.2s;
+        }
+
+        #add-song {
+            background-color: #242A36;
+        }
+
+        #add-song:hover {
+            background-color: #8B5CF7;
+            transition: all 0.2s;
+        }
+    </style>
+
+    <script>
+
+        let songs = [
+            {
+                title: "Perfect",
+                actor: "Ed Sheeran",
+                categories: "Romantic"
+            },
+            {
+                title: "Believer",
+                actor: "Imagine Dragons",
+                categories: "Rock"
+            },
+            {
+                title: "Faded",
+                actor: "Alan Walker",
+                categories: "Electronic"
+            },
+            {
+                title: "Shape of You",
+                actor: "Ed Sheeran",
+                categories: "Pop"
+            }
+        ];
+
+        // Default playlist
+        let recentlyAddedsongs = ["Believer", "Faded", "Shape of You"];
+
+        // Page Load
+        function pageLoad() {
+
+            let totalSongs = songs.length;
+
+            document.querySelector("#total-songs").textContent =
+                `${totalSongs} Songs`;
+
+            let card = document.getElementById("card");
+
+            card.innerHTML = "";
+
+            songs.forEach((obj, index) => {
+
+                card.innerHTML += `
+            <div class="playlist-card p-3 me-3 my-2">
+                <div style="height:120px; width:100%; display:flex;
+                    justify-content:center; align-items:center;
+                    font-size:3rem; background-color:#242A36;
+                    border-radius:15px;">
+                    🎵
+                </div>
+
+                <div class="text-white">
+                    <h4 class="mt-2">${obj.title}</h4>
+                    <p style="color:#AEB4C0;">${obj.actor}</p>
+                    <p style="color:#AEB4C0;">${obj.categories}</p>
+                </div>
+
+                <div class="w-100">
+                    <button class="btn w-100 text-white addPlaylist"
+                        onclick="addToPlaylist(${index})">
+                        Add to Playlist
+                    </button>
+                </div>
+            </div>
+        `;
+            });
+
+            recentAdded();
+            playlistSummary();
+        }
+
+        // Add New Song
+        function addSongs() {
+
+            let title = prompt("Enter the song Name");
+
+            if (title === null || title.trim() === "") return;
+
+            let actor = prompt("Enter Artist");
+
+            if (actor === null || actor.trim() === "") return;
+
+            let categories = prompt("Enter genre");
+
+            if (categories === null || categories.trim() === "") return;
+
+            songs.push({
+                title: title.trim(),
+                actor: actor.trim(),
+                categories: categories.trim()
+            });
+
+            pageLoad();
+        }
+
+        // Remove Last Song from Library
+        function removeSongs() {
+
+            if (songs.length === 0) {
+                alert("No songs available!");
+                return;
+            }
+
+            let removedSong = songs.pop();
+
+            alert(`${removedSong.title} removed from library`);
+
+            pageLoad();
+        }
+
+        // Sort Songs A-Z
+        function shortSongs() {
+
+            songs.sort((a, b) =>
+                a.title.localeCompare(b.title)
+            );
+
+            pageLoad();
+        }
+
+        // Reverse Songs
+        function reverseSongs() {
+
+            songs.reverse();
+
+            pageLoad();
+        }
+
+        // Add Song to Playlist
+        function addToPlaylist(index) {
+
+            let title = songs[index].title;
+
+            recentlyAddedsongs.push(title);
+
+            alert(`${title} added to playlist!`);
+
+            recentAdded();
+            playlistSummary();
+        }
+
+        // Display Recently Added
+        function recentAdded() {
+
+            let recentAdded = document.getElementById("recent-Added");
+
+            recentAdded.innerHTML = "";
+
+            recentlyAddedsongs.forEach((recentSong) => {
+
+                recentAdded.innerHTML += `
+            <span style="display:inline-block;
+                background-color:#242A36;
+                border-radius:30px;
+                padding:10px 15px;
+                margin-right:10px;
+                margin-bottom:10px;">
+                ${recentSong}
+            </span>
+        `;
+            });
+        }
+
+        // Playlist Summary
+        function playlistSummary() {
+
+            let summary = document.getElementById("playlist-summary");
+
+            summary.innerHTML = "";
+
+            recentlyAddedsongs.forEach((song) => {
+
+                summary.innerHTML += `
+            <li>${song}</li>
+        `;
+            });
+        }
+
+    </script>
+</head>
+
+<body onload="pageLoad()" style="background-color: #11131A; " class="container-fluid">
+    <div>
+        <nav
+            style="background-color: #171B24; color: white; padding: 15px 10px; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <h1 class="pb-2">🎵 TuneBox</h1>
+            <pYour Simple Music Playlist</p>
+        </nav>
+
+        <section style="width: 90%; margin: 25px auto; box-sizing: border-box;">
+            <section class="playlist">
+                <div class="d-flex justify-content-between pb-2 text-white">
+                    <h4 class="fw-bold">My Playlist</h4>
+                    <p id="total-songs"></p>
+                </div>
+                <div class="cards d-flex g-2 flex-wrap" id="card">
+
+                </div>
+            </section>
+        </section>
+
+        <section class="playlist-control"
+            style="background-color: #171B24; border: 1px solid #242A36; width: 90%; margin: 0px auto; border-radius: 15px; padding: 25px 15px; color: white;">
+            <h4 class="fw-bold">Playlist Controls</h4>
+            <button onclick="addSongs()" class="btn text-white mt-3 me-2" id="add-song">Add Song</button>
+            <button onclick="removeSongs()" class="btn text-white mt-3 me-2" id="add-song">Remove Song</button>
+            <button onclick="shortSongs()" class="btn text-white mt-3 me-2" id="add-song">Sorting [A-Z]</button>
+            <button onclick="reverseSongs()" class="btn text-white mt-3 me-2" id="add-song">Reverse</button>
+        </section>
+
+        <section class="playlist-control recently-added mt-4"
+            style="background-color: #171B24; border: 1px solid #242A36; width: 90%; margin: 0px auto; border-radius: 15px; padding: 25px 15px; color: white;">
+            <h4 class="fw-bold mb-4">Recently Added</h4>
+            <div id="recent-Added">
+            </div>
+        </section>
+
+        <section class="playlist-control playlist-summary mt-4"
+            style="background-color: #171B24; border: 1px solid #242A36; width: 90%; margin: 0px auto; border-radius: 15px; padding: 25px 15px; color: white;">
+            <h4 class="fw-bold mb-4">Playlist Summary</h4>
+            <div class="d-flex" style="color: #AEB4C0;">
+                <p>Playlist: </p>
+                <ul class="d-flex gap-4" id="playlist-summary">
+                    <li>hi</li>
+                    <li>hi</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="mt-5" style="display: flex; justify-content: center; align-items: center; padding: 15px; border-top: 1px solid gray;">
+            <p style="color: #858C99;">🎧 TuneBox © 2026</p>
+        </footer>
+    </div>
+</body>
+
+</html>
