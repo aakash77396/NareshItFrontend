@@ -2,6 +2,7 @@
 function bodyLoad(){
     loadCategories();
     loadProducts("https://dummyjson.com/product");
+    GetCardCount();
 }
 
 
@@ -45,7 +46,7 @@ function loadProducts(url){
                 <div class="fw-bold">Category: ${data.category} </div>
             </div>
             <div class="card-footer p-0"> 
-                <button class="btn btn-warning w-100" >Add to Cart</button>
+                <button class="btn btn-warning w-100" onclick="AddCart(${data.id})"  >Add to Cart</button>
             </div>
             `
 
@@ -74,4 +75,42 @@ function searchCategory(){
     else{
         loadProducts(`https://dummyjson.com/products`);
     }
+} 
+
+var CardItems=[];
+function GetCardCount(){
+    document.getElementById("lblCount").textContent = CardItems.length;
+}
+
+function AddCart(id){
+    fetch(`https://dummyjson.com/products/${id}`)
+    .then(function(product){
+        return product.json();
+    })
+    .then(function(data){
+        CardItems.push(data);
+        alert(`${data.title}\nAdded to Cart`);
+        GetCardCount();
+    })
+}
+
+function showCart(){
+    document.querySelector("tbody").innerHTML = "";
+    CardItems.map((item)=>{
+        var tr = document.createElement("tr");
+        var tTitle = document.createElement("td");
+        var tPrice = document.createElement("td");
+        var tPreview = document.createElement("td");
+
+        tTitle.textContent = item.title;
+        tPrice.textContent = item.price;
+        tPreview.innerHTML = `<img width="50" height="50" src=${item.thumbnail} />`;
+
+        tr.appendChild(tTitle);
+        tr.appendChild(tPrice);
+        tr.appendChild(tPreview);
+
+        document.querySelector("tbody").appendChild(tr);
+    })
+
 }

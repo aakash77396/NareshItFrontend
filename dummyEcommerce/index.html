@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-Commerce</title>
     <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
     <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
     <script src="./script.js"></script>
     <style>
-        *{
+        * {
             box-sizing: border-box;
             margin: 0px;
             padding: 0px;
         }
     </style>
 </head>
+
 <body onload="bodyLoad()">
     <div class="position-relative">
         <nav class="bg-light p-3 d-flex justify-content-between position-sticky z-1 top-0 flex-wrap">
@@ -24,28 +27,53 @@
             </div>
 
             <div class="input-group w-25">
-                <input onchange="searchCategory()" class="form-control" type="text" placeholder="Search category" id="lblSearch">
+                <input onchange="searchCategory()" class="form-control" type="text" placeholder="Search category"
+                    id="lblSearch">
                 <button class="bi bi-search btn btn-warning"></button>
             </div>
 
             <div>
-                <button class="btn btn-warning position-relative bi bi-cart4">
-                    <span class="badge position-absolute bg-danger text-white">0</span>
+                <button data-bs-toggle="offcanvas" data-bs-target="#cart"
+                    class="btn btn-warning position-relative bi bi-cart4"
+                    onclick="showCart()">
+                    <span class="badge position-absolute bg-danger text-white d-inline-block" id="lblCount"></span>
                 </button>
+
+                <div class="offcanvas offcanvas-end" id="cart">
+                    <div class="offcanvas-header bg-light">
+                        <h2 class="offcanvas-title">Your Cart Items</h2>
+                        <button data-bs-dismiss="offcanvas" class="btn btn-close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Preview</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </nav>
 
         <section class="row mx-auto mt-3">
             <div class="col-2">
                 <select onchange="filterProduct()" class="form-select" name="" id="lblCategory">
-                    
+
                 </select>
             </div>
-            <div class="col-10 d-flex gap-4 flex-wrap" id="productBox" >
-                
-                
+            <div class="col-10 d-flex gap-4 flex-wrap" id="productBox">
+
+
             </div>
         </section>
     </div>
 </body>
+
 </html>
