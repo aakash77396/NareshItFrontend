@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="./script.js"></script>
+</head>
+
+<body>
+    <div class="w-50 mt-5 bg-light p-2 text-center mx-auto">
+        <button class="btn btn-warning" onclick="userLoad()">Load User</button>
+        <h2>Name: <span id="name"></span></h2>
+        <p>Email: <span id="email"></span></p>
+    </div>
+    <div class="w-50 mt-5 bg-light p-2 text-center mx-auto">
+        <button class="btn btn-warning" onclick="productLoad()">Load Product</button>
+        <h2>Title: <span  id="title"></span></h2>
+        <p>Price: <span  id="price"></span></p>
+    </div>
+
+    <div class="w-50 mt-5 bg-light p-2 text-center mx-auto">
+        <div class="p-4 input-group">
+            <input class="form-control" type="text" name="city" id="city" placeholder="Enter City Name...">
+            <button onclick="loadWeather()" class="btn btn-warning d-block">Enter</button><br>
+        </div>
+        <div>
+            <h2> City Name: <span id="cityName" ></span></h2>
+            <p> Temp: <span id="temp" ></span></p>
+            <p>Disc: <span  id="disc"></span></p>
+            <p> Wind: <span  id="wind"></span></p>
+        </div>
+    </div>
+</body>
+
+</html>
