@@ -10,7 +10,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/create" element={<CreatePost/>}/>
-        <Route path="/edit:id" element={<EditPost/>}/>
+        <Route path="/edit/:id" element={<EditPost/>}/>
       </Routes>
     </BrowserRouter>
   )
